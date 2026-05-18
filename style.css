@@ -4,7 +4,7 @@
   --cor-de-fundo: #16041a;
   --verde: #ffffff;
   --branco: #ffffff;
-  --botao-ativo: #8719ee;
+  --botao-ativo: #c56fff;
   --botao-inativo: rgba(58, 55, 94, 0.5);
   --texto-fundo: rgba(242, 242, 248, 0.3);
 }
@@ -65,4 +65,9 @@ body {
   .botao:last-child {
     border-radius: 0 40px 0 0;
   }
+}
+
+.ativo {
+  background-color: var(--botao-ativo);
+  border-bottom: 4px solid var(--verde);
 }

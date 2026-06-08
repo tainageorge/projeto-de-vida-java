@@ -1,4 +1,3 @@
-const botoes = document.querySelectorAll(".botao");
 (function () {
   const abas = document.querySelectorAll('.aba-conteudo');
   if (!abas || abas.length === 0) return;

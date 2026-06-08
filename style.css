@@ -1,11 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap");
-
-::root {
-  --cor-de-fundo: #16500b;
-  --verde: #6FFF57;
+:root {
+  --cor-de-fundo: #c2a9f0;
+  --verde: #793fff;
   --branco: #FFFFFF;
-  --botao-ativo: #082005;
-  --botao-inativo: rgba(58, 55, 94, 0.5);
+  --botao-ativo: #8b36db9d;
+  --botao-inativo: rgb(128, 86, 206);
   --texto-fundo: rgba(58, 55, 94, 0.3);
 }
 

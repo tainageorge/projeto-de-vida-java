@@ -1,59 +1,58 @@
-(function () {
-  const abas = document.querySelectorAll('.aba-conteudo');
-  if (!abas || abas.length === 0) return;
+const botoes = document.querySelectorAll(".botao");
+const textos = document.querySelectorAll(".aba-conteudo");
 
-  function addDays(date, days) {
-    const result = new Date(date);
-    result.setDate(result.getDate() + days);
-    return result;
-  }
+for (let i = 0; i < botoes.length; i++) {
+    botoes[i].onclick = function () {
 
-  const hoje = new Date();
-  const prazos = [
-    addDays(hoje, 30),
-    addDays(hoje, 60),
-    addDays(hoje, 90),
-    addDays(hoje, 120)
-  ];
+        for (let j = 0; j < botoes.length; j++) {
+            botoes[j].classList.remove("ativo");
+            textos[j].classList.remove("ativo");
+        }
 
-  const contadores = [];
-
-  abas.forEach((aba) => {
-    const info = document.createElement('div');
-    info.className = 'contador';
-    info.style.textAlign = 'center';
-    info.style.marginTop = '8px';
-    info.textContent = '';
-    aba.appendChild(info);
-    contadores.push(info);
-  });
-
-  function calculaTempo(dataFinal) {
-    const agoraMs = Date.now();
-    const finalMs = dataFinal.getTime();
-    let diff = finalMs - agoraMs;
-    if (diff <= 0) return 'Prazo Finalizado';
-
-    const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
-    diff -= dias * 1000 * 60 * 60 * 24;
-    const horas = Math.floor(diff / (1000 * 60 * 60));
-    diff -= horas * 1000 * 60 * 60;
-    const minutos = Math.floor(diff / (1000 * 60));
-    diff -= minutos * 1000 * 60;
-    const segundos = Math.floor(diff / 1000);
-
-    return (
-      dias + ' dias ' + horas + ' horas ' + minutos + ' minutos ' + segundos + ' segundos'
-    );
-  }
-
-  function atualizaCronometro() {
-    for (let i = 0; i < contadores.length; i++) {
-      contadores[i].textContent = calculaTempo(prazos[i]);
+        botoes[i].classList.add("ativo");
+        textos[i].classList.add("ativo");
     }
-  }
+}
 
-  // inicia e atualiza a cada segundo
-  atualizaCronometro();
-  setInterval(atualizaCronometro, 1000);
-})();
+const contadores = document.querySelectorAll(".contador");
+const tempoObjetivo1 = new Date("2026-07-10T00:00:00");
+const tempoObjetivo2 = new Date("2026-11-01T00:00:00");
+const tempoObjetivo3 = new Date("2026-12-25T00:00:00");
+const tempoObjetivo4 = new Date("2027-01-15T00:00:00");
+
+const tempos = [tempoObjetivo1, tempoObjetivo2, tempoObjetivo3, tempoObjetivo4];
+
+
+function calculaTempo(tempoObjetivo) {
+    let tempoAtual = new Date();
+    let tempoFinal = tempoObjetivo - tempoAtual;
+    let segundos = Math.floor(tempoFinal / 1000);
+    let minutos = Math.floor(segundos / 60);
+    let horas = Math.floor(minutos / 60);
+    let dias = Math.floor(horas / 24);
+
+    segundos %= 60;
+    minutos %= 60;
+    horas %= 24;
+    if (tempoFinal > 0) {
+        return [dias, horas, minutos, segundos];
+    } else {
+        return [0, 0, 0, 0];
+    }
+}
+
+function atualizaCronometro() {
+    for (let i = 0; i < contadores.length; i++) {
+        document.getElementById("dias" + i).textContent = calculaTempo(tempos[i])[0];
+        document.getElementById("horas" + i).textContent = calculaTempo(tempos[i])[1];
+        document.getElementById("min" + i).textContent = calculaTempo(tempos[i])[2];
+        document.getElementById("seg" + i).textContent = calculaTempo(tempos[i])[3];
+    }
+}
+
+function comecaCronometro() {
+    atualizaCronometro();
+    setInterval(atualizaCronometro, 1000);
+}
+
+comecaCronometro();
